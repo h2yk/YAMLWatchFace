@@ -32,6 +32,8 @@ python3 tools/gen_watchface.py > app/src/main/res/raw/watchface.xml
 
 Every coloured part of a line is its own text element, placed by column.
 This works because Fira Code is monospaced: at size 24.375, every glyph is exactly 15 units wide.
+At run time the block is centred on its longest line, using `textLength()` of the zone id and the day of the week.
+When that line is too wide for the round screen, such as `America/Argentina/Buenos_Aires`, the whole block is scaled down to fit.
 
 In ambient mode the seconds are hidden:
 
