@@ -10,13 +10,108 @@
       <ListOption id="weak" displayName="dim_weak"/>
       <ListOption id="strong" displayName="dim_strong"/>
     </ListConfiguration>
+    <ListConfiguration id="blur" displayName="blur_label" screenReaderText="blur_label" defaultValue="none">
+      <ListOption id="none" displayName="blur_none"/>
+      <ListOption id="weak" displayName="blur_weak"/>
+      <ListOption id="strong" displayName="blur_strong"/>
+    </ListConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <Group name="background" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <PartImage x="0" y="0" width="450" height="450">
-        <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
-      </PartImage>
+      <ListConfiguration id="blur">
+        <ListOption id="none">
+          <PartImage x="0" y="0" width="450" height="450">
+            <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+          </PartImage>
+        </ListOption>
+        <ListOption id="weak">
+          <Group name="blur_weak" x="0" y="0" width="450" height="450">
+            <PartImage x="-3" y="-3" width="456" height="456">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="0" y="-3" width="456" height="456" alpha="128">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-1" y="-1" width="456" height="456" alpha="85">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-3" y="0" width="456" height="456" alpha="64">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-5" y="-1" width="456" height="456" alpha="51">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-6" y="-3" width="456" height="456" alpha="42">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-5" y="-5" width="456" height="456" alpha="36">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-3" y="-6" width="456" height="456" alpha="32">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-1" y="-5" width="456" height="456" alpha="28">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+          </Group>
+        </ListOption>
+        <ListOption id="strong">
+          <Group name="blur_strong" x="0" y="0" width="450" height="450">
+            <PartImage x="-6" y="-6" width="462" height="462">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-3" y="-6" width="462" height="462" alpha="128">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-4" y="-4" width="462" height="462" alpha="85">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-6" y="-3" width="462" height="462" alpha="64">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-8" y="-4" width="462" height="462" alpha="51">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-9" y="-6" width="462" height="462" alpha="42">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-8" y="-8" width="462" height="462" alpha="36">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-6" y="-9" width="462" height="462" alpha="32">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-4" y="-8" width="462" height="462" alpha="28">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="0" y="-6" width="462" height="462" alpha="26">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-2" y="-2" width="462" height="462" alpha="23">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-6" y="0" width="462" height="462" alpha="21">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-10" y="-2" width="462" height="462" alpha="20">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-12" y="-6" width="462" height="462" alpha="18">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-10" y="-10" width="462" height="462" alpha="17">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-6" y="-12" width="462" height="462" alpha="16">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+            <PartImage x="-2" y="-10" width="462" height="462" alpha="15">
+              <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+            </PartImage>
+          </Group>
+        </ListOption>
+      </ListConfiguration>
       <ListConfiguration id="dim">
         <ListOption id="none">
           <Group name="dim_none" x="0" y="0" width="450" height="450"/>

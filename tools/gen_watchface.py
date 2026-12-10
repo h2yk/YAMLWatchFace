@@ -90,13 +90,47 @@ def dim_options():
     return "\n".join(opts)
 
 
+# WFF has no blur, so blur is faked by stacking copies of the photo shifted around a circle.
+# Copy k is drawn at alpha 255/k, which leaves every copy with the same weight.
+# Copies are oversized by the radius so the shift never shows an edge: (option id, rings of radii).
+BLUR = [("none", []), ("weak", [3]), ("strong", [3, 6])]
+BLUR_DEFAULT = "none"
+BLUR_DIRECTIONS = 8
+
+
+def photo(x, y, size, alpha):
+    a = "" if alpha == 255 else f' alpha="{alpha}"'
+    return f"""          <PartImage x="{x}" y="{y}" width="{size}" height="{size}"{a}>
+            <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
+          </PartImage>"""
+
+
+def blur_options():
+    import math
+    opts = []
+    for oid, rings in BLUR:
+        pad = max(rings, default=0)
+        offsets = [(0, 0)] + [(round(r * math.cos(2 * math.pi * i / BLUR_DIRECTIONS)),
+                                round(r * math.sin(2 * math.pi * i / BLUR_DIRECTIONS)))
+                               for r in rings for i in range(BLUR_DIRECTIONS)]
+        layers = [photo(dx - pad, dy - pad, 450 + 2 * pad, round(255 / k)) for k, (dx, dy) in enumerate(offsets, 1)]
+        if len(layers) == 1:
+            body = layers[0]
+        else:
+            body = f"""          <Group name="blur_{oid}" x="0" y="0" width="450" height="450">
+""" + "\n".join("  " + l.replace("\n", "\n  ") for l in layers) + """
+          </Group>"""
+        opts.append(f'        <ListOption id="{oid}">\n{body}\n        </ListOption>')
+    return "\n".join(opts)
+
+
 # The user's photos under the darkening layer, faded out in ambient mode.
 # Tapping the face shows the next photo.
 background = f"""    <Group name="background" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <PartImage x="0" y="0" width="450" height="450">
-        <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
-      </PartImage>
+      <ListConfiguration id="blur">
+{blur_options()}
+      </ListConfiguration>
       <ListConfiguration id="dim">
 {dim_options()}
       </ListConfiguration>
@@ -105,7 +139,10 @@ background = f"""    <Group name="background" x="0" y="0" width="450" height="45
 user_configurations = f"""  <UserConfigurations>
     <PhotosConfiguration id="background" configType="MULTIPLE"/>
     <ListConfiguration id="dim" displayName="dim_label" screenReaderText="dim_label" defaultValue="{DIM_DEFAULT}">
-""" + "\n".join(f'      <ListOption id="{oid}" displayName="dim_{oid}"/>' for oid, _ in DIM) + """
+""" + "\n".join(f'      <ListOption id="{oid}" displayName="dim_{oid}"/>' for oid, _ in DIM) + f"""
+    </ListConfiguration>
+    <ListConfiguration id="blur" displayName="blur_label" screenReaderText="blur_label" defaultValue="{BLUR_DEFAULT}">
+""" + "\n".join(f'      <ListOption id="{oid}" displayName="blur_{oid}"/>' for oid, _ in BLUR) + """
     </ListConfiguration>
   </UserConfigurations>"""
 

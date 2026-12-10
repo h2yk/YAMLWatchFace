@@ -4,4 +4,8 @@
     <string name="dim_none">None</string>
     <string name="dim_weak">Weak</string>
     <string name="dim_strong">Strong</string>
+    <string name="blur_label">Background blur</string>
+    <string name="blur_none">None</string>
+    <string name="blur_weak">Weak</string>
+    <string name="blur_strong">Strong</string>
 </resources>

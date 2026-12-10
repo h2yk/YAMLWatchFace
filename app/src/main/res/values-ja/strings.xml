@@ -3,4 +3,8 @@
     <string name="dim_none">なし</string>
     <string name="dim_weak">弱</string>
     <string name="dim_strong">強</string>
+    <string name="blur_label">背景のぼかし</string>
+    <string name="blur_none">なし</string>
+    <string name="blur_weak">弱</string>
+    <string name="blur_strong">強</string>
 </resources>
