@@ -26,6 +26,7 @@ The release build is signed with the debug key, as this is for personal use.
 
 Pick photos for the background in the phone's watch app (Pixel Watch app → Watch faces → YAML → Background).
 With several photos, tap the face to show the next one.
+"Background dimming" (None / Weak / Strong, default Weak) puts a translucent black layer over the photo so the text stays readable.
 In ambient mode the photo fades out to black.
 
 ## Editing the layout

@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">YAML</string>
+    <string name="dim_label">Background dimming</string>
+    <string name="dim_none">None</string>
+    <string name="dim_weak">Weak</string>
+    <string name="dim_strong">Strong</string>
 </resources>

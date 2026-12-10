@@ -1,0 +1,6 @@
+<resources>
+    <string name="dim_label">背景の暗さ</string>
+    <string name="dim_none">なし</string>
+    <string name="dim_weak">弱</string>
+    <string name="dim_strong">強</string>
+</resources>

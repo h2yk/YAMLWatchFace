@@ -5,6 +5,11 @@
   <Metadata key="PREVIEW_TIME" value="22:50:15"/>
   <UserConfigurations>
     <PhotosConfiguration id="background" configType="MULTIPLE"/>
+    <ListConfiguration id="dim" displayName="dim_label" screenReaderText="dim_label" defaultValue="weak">
+      <ListOption id="none" displayName="dim_none"/>
+      <ListOption id="weak" displayName="dim_weak"/>
+      <ListOption id="strong" displayName="dim_strong"/>
+    </ListConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <Group name="background" x="0" y="0" width="450" height="450">
@@ -12,6 +17,25 @@
       <PartImage x="0" y="0" width="450" height="450">
         <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
       </PartImage>
+      <ListConfiguration id="dim">
+        <ListOption id="none">
+          <Group name="dim_none" x="0" y="0" width="450" height="450"/>
+        </ListOption>
+        <ListOption id="weak">
+          <PartDraw x="0" y="0" width="450" height="450">
+            <Rectangle x="0" y="0" width="450" height="450">
+              <Fill color="#73000000"/>
+            </Rectangle>
+          </PartDraw>
+        </ListOption>
+        <ListOption id="strong">
+          <PartDraw x="0" y="0" width="450" height="450">
+            <Rectangle x="0" y="0" width="450" height="450">
+              <Fill color="#b3000000"/>
+            </Rectangle>
+          </PartDraw>
+        </ListOption>
+      </ListConfiguration>
     </Group>
     <Group name="yaml" x="0" y="0" width="900" height="450" pivotX="0" pivotY="0.5">
       <Transform target="x" value="(450 - (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) * 15 * ((((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) &gt; 26 ? 26 / (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) : 1)) / 2"/>

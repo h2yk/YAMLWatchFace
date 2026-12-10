@@ -66,13 +66,48 @@ out.append(span(6, c + 1, INT, template=("%s  %s  %s", ["[HOUR_0_23_Z]", "[MINUT
 out.append(span(6, c, STD, "[  ,   ]", mode="ambient"))
 out.append(span(6, c + 1, INT, template=("%s  %s", ["[HOUR_0_23_Z]", "[MINUTE_Z]"]), mode="ambient"))
 
-# The user's photos, faded out in ambient mode. Tapping the face shows the next photo.
-background = """    <Group name="background" x="0" y="0" width="450" height="450">
+# Darkness of the layer over the photo, chosen in the watch face editor: (option id, alpha).
+DIM = [("none", 0), ("weak", 115), ("strong", 179)]
+DIM_DEFAULT = "weak"
+
+
+def dim_options():
+    opts = []
+    for oid, alpha in DIM:
+        body = "" if alpha == 0 else f"""
+          <PartDraw x="0" y="0" width="450" height="450">
+            <Rectangle x="0" y="0" width="450" height="450">
+              <Fill color="#{alpha:02x}000000"/>
+            </Rectangle>
+          </PartDraw>
+        """
+        # A ListOption needs one child, so "none" gets an empty group.
+        if not body:
+            body = """
+          <Group name="dim_none" x="0" y="0" width="450" height="450"/>
+        """
+        opts.append(f'        <ListOption id="{oid}">{body}</ListOption>')
+    return "\n".join(opts)
+
+
+# The user's photos under the darkening layer, faded out in ambient mode.
+# Tapping the face shows the next photo.
+background = f"""    <Group name="background" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <PartImage x="0" y="0" width="450" height="450">
         <Photos source="[CONFIGURATION.background]" change="TAP" defaultImageResource="default_background"/>
       </PartImage>
+      <ListConfiguration id="dim">
+{dim_options()}
+      </ListConfiguration>
     </Group>"""
+
+user_configurations = f"""  <UserConfigurations>
+    <PhotosConfiguration id="background" configType="MULTIPLE"/>
+    <ListConfiguration id="dim" displayName="dim_label" screenReaderText="dim_label" defaultValue="{DIM_DEFAULT}">
+""" + "\n".join(f'      <ListOption id="{oid}" displayName="dim_{oid}"/>' for oid, _ in DIM) + """
+    </ListConfiguration>
+  </UserConfigurations>"""
 
 # The group scales about its left edge and vertical centre, so GROUP_X alone centres the block.
 print(f'''<?xml version="1.0" encoding="utf-8"?>
@@ -80,9 +115,7 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
   <Metadata key="PREVIEW_TIME" value="22:50:15"/>
-  <UserConfigurations>
-    <PhotosConfiguration id="background" configType="MULTIPLE"/>
-  </UserConfigurations>
+{user_configurations}
   <Scene backgroundColor="#ff000000">
 {background}
     <Group name="yaml" x="0" y="0" width="{MAX_COLS * CW}" height="450" pivotX="0" pivotY="0.5">
