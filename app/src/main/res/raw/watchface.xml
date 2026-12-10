@@ -15,6 +15,7 @@
       <ListOption id="weak" displayName="blur_weak"/>
       <ListOption id="strong" displayName="blur_strong"/>
     </ListConfiguration>
+    <BooleanConfiguration id="shadow" displayName="shadow_label" screenReaderText="shadow_label" defaultValue="TRUE"/>
   </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <Group name="background" x="0" y="0" width="450" height="450">
@@ -136,115 +137,234 @@
       <Transform target="x" value="(450 - (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) * 15 * ((((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) &gt; 26 ? 26 / (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) : 1)) / 2"/>
       <Transform target="scaleX" value="((((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) &gt; 26 ? 26 / (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) : 1)"/>
       <Transform target="scaleY" value="((((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) &gt; 26 ? 26 / (((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) &gt; 21 ? ((12 + textLength([TIMEZONE_ID])) &gt; (17 + textLength([DAY_OF_WEEK_F])) ? (12 + textLength([TIMEZONE_ID])) : (17 + textLength([DAY_OF_WEEK_F]))) : 21) : 1)"/>
-      <PartText x="0" y="106" width="900" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[TimeZone]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="120" y="106" width="780" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="150" y="106" width="750" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffa6e22e"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>&quot;%s&quot;<Parameter expression="[TIMEZONE_ID]"/></Template></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="0" y="140" width="900" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[LocalDateTime]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="195" y="140" width="705" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="30" y="174" width="870" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Date]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="90" y="174" width="810" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="60" y="208" width="840" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Today]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="135" y="208" width="765" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="165" y="208" width="735" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#fffd971f"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s-%s-%s<Parameter expression="[YEAR]"/><Parameter expression="[MONTH_Z]"/><Parameter expression="[DAY_Z]"/></Template></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="60" y="242" width="840" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[DayOfWeek]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="195" y="242" width="705" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="225" y="242" width="675" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffa6e22e"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>&quot;%s&quot;<Parameter expression="[DAY_OF_WEEK_F]"/></Template></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="30" y="276" width="870" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Time]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="90" y="276" width="810" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="60" y="310" width="840" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[now]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="105" y="310" width="795" height="34">
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="135" y="310" width="765" height="34">
-        <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[[  ,   ,   ]]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="150" y="310" width="750" height="34">
-        <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffae81ff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s  %s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/><Parameter expression="[SECOND_Z]"/></Template></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="135" y="310" width="765" height="34" alpha="0">
-        <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[[  ,   ]]]></Shadow></Font>
-        </Text>
-      </PartText>
-      <PartText x="150" y="310" width="750" height="34" alpha="0">
-        <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Text align="START">
-          <Font family="firacode" size="24.375" color="#ffae81ff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Shadow></Font>
-        </Text>
-      </PartText>
+      <BooleanConfiguration id="shadow">
+        <BooleanOption id="TRUE">
+          <Group name="text_true" x="0" y="0" width="900" height="450">
+            <PartText x="0" y="106" width="900" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[TimeZone]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="120" y="106" width="780" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="106" width="750" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffa6e22e"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>&quot;%s&quot;<Parameter expression="[TIMEZONE_ID]"/></Template></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="0" y="140" width="900" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[LocalDateTime]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="195" y="140" width="705" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="30" y="174" width="870" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Date]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="90" y="174" width="810" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="208" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Today]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="208" width="765" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="165" y="208" width="735" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#fffd971f"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s-%s-%s<Parameter expression="[YEAR]"/><Parameter expression="[MONTH_Z]"/><Parameter expression="[DAY_Z]"/></Template></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="242" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[DayOfWeek]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="195" y="242" width="705" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="225" y="242" width="675" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffa6e22e"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>&quot;%s&quot;<Parameter expression="[DAY_OF_WEEK_F]"/></Template></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="30" y="276" width="870" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[Time]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="90" y="276" width="810" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="310" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[now]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="105" y="310" width="795" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[:]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="310" width="765" height="34">
+              <Variant mode="AMBIENT" target="alpha" value="0"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[[  ,   ,   ]]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="310" width="750" height="34">
+              <Variant mode="AMBIENT" target="alpha" value="0"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffae81ff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s  %s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/><Parameter expression="[SECOND_Z]"/></Template></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="310" width="765" height="34" alpha="0">
+              <Variant mode="AMBIENT" target="alpha" value="255"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><![CDATA[[  ,   ]]]></Shadow></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="310" width="750" height="34" alpha="0">
+              <Variant mode="AMBIENT" target="alpha" value="255"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffae81ff"><Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4"><Template>%s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Shadow></Font>
+              </Text>
+            </PartText>
+          </Group>
+        </BooleanOption>
+        <BooleanOption id="FALSE">
+          <Group name="text_false" x="0" y="0" width="900" height="450">
+            <PartText x="0" y="106" width="900" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[TimeZone]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="120" y="106" width="780" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="106" width="750" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffa6e22e"><Template>&quot;%s&quot;<Parameter expression="[TIMEZONE_ID]"/></Template></Font>
+              </Text>
+            </PartText>
+            <PartText x="0" y="140" width="900" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[LocalDateTime]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="195" y="140" width="705" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="30" y="174" width="870" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[Date]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="90" y="174" width="810" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="208" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[Today]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="208" width="765" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="165" y="208" width="735" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#fffd971f"><Template>%s-%s-%s<Parameter expression="[YEAR]"/><Parameter expression="[MONTH_Z]"/><Parameter expression="[DAY_Z]"/></Template></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="242" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[DayOfWeek]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="195" y="242" width="705" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="225" y="242" width="675" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffa6e22e"><Template>&quot;%s&quot;<Parameter expression="[DAY_OF_WEEK_F]"/></Template></Font>
+              </Text>
+            </PartText>
+            <PartText x="30" y="276" width="870" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[Time]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="90" y="276" width="810" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="60" y="310" width="840" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ff66d9ef"><![CDATA[now]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="105" y="310" width="795" height="34">
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[:]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="310" width="765" height="34">
+              <Variant mode="AMBIENT" target="alpha" value="0"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[[  ,   ,   ]]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="310" width="750" height="34">
+              <Variant mode="AMBIENT" target="alpha" value="0"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffae81ff"><Template>%s  %s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/><Parameter expression="[SECOND_Z]"/></Template></Font>
+              </Text>
+            </PartText>
+            <PartText x="135" y="310" width="765" height="34" alpha="0">
+              <Variant mode="AMBIENT" target="alpha" value="255"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffffffff"><![CDATA[[  ,   ]]]></Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="310" width="750" height="34" alpha="0">
+              <Variant mode="AMBIENT" target="alpha" value="255"/>
+              <Text align="START">
+                <Font family="firacode" size="24.375" color="#ffae81ff"><Template>%s  %s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Font>
+              </Text>
+            </PartText>
+          </Group>
+        </BooleanOption>
+      </BooleanConfiguration>
     </Group>
   </Scene>
 </WatchFace>

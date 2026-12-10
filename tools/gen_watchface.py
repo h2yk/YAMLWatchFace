@@ -27,46 +27,65 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def span(line, col, color, text=None, template=None, mode=None):
+def span(line, col, color, text=None, template=None, mode=None, shadow=True):
     x = col * CW
     y = Y0 + line * LH
     w = MAX_COLS * CW - x
     alpha = ' alpha="0"' if mode == "ambient" else ""
-    variant = {"interactive": '\n        <Variant mode="AMBIENT" target="alpha" value="0"/>',
-               "ambient": '\n        <Variant mode="AMBIENT" target="alpha" value="255"/>'}.get(mode, "")
+    variant = {"interactive": '\n              <Variant mode="AMBIENT" target="alpha" value="0"/>',
+               "ambient": '\n              <Variant mode="AMBIENT" target="alpha" value="255"/>'}.get(mode, "")
     if template:
         fmt, params = template
         body = "<Template>%s%s</Template>" % (esc(fmt), "".join('<Parameter expression="%s"/>' % p for p in params))
     else:
         body = "<![CDATA[%s]]>" % text
-    return f'''      <PartText x="{x}" y="{y}" width="{w}" height="{LH}"{alpha}>{variant}
-        <Text align="START">
-          <Font family="firacode" size="{SIZE}" color="{color}">{SHADOW}{body}</Shadow></Font>
-        </Text>
-      </PartText>'''
+    if shadow:
+        body = f"{SHADOW}{body}</Shadow>"
+    return f'''            <PartText x="{x}" y="{y}" width="{w}" height="{LH}"{alpha}>{variant}
+              <Text align="START">
+                <Font family="firacode" size="{SIZE}" color="{color}">{body}</Font>
+              </Text>
+            </PartText>'''
 
 
-def key(line, indent, name):
-    return [span(line, indent, KEY, name), span(line, indent + len(name), STD, ":")]
+def text_lines(shadow):
+    def sp(*args, **kwargs):
+        return span(*args, shadow=shadow, **kwargs)
+
+    def key(line, indent, name):
+        return [sp(line, indent, KEY, name), sp(line, indent + len(name), STD, ":")]
+
+    out = []
+    # TimeZone: "Asia/Tokyo"
+    out += key(0, 0, "TimeZone"); out.append(sp(0, 10, STR, template=('"%s"', ["[TIMEZONE_ID]"])))
+    out += key(1, 0, "LocalDateTime")
+    out += key(2, 2, "Date")
+    # Today: 2020-01-01
+    out += key(3, 4, "Today"); out.append(sp(3, 11, DATE, template=("%s-%s-%s", ["[YEAR]", "[MONTH_Z]", "[DAY_Z]"])))
+    # DayOfWeek: "Monday"
+    out += key(4, 4, "DayOfWeek"); out.append(sp(4, 15, STR, template=('"%s"', ["[DAY_OF_WEEK_F]"])))
+    out += key(5, 2, "Time")
+    # now: [hh, mm, ss]  (ambient: [hh, mm])
+    out += key(6, 4, "now")
+    c = 9
+    out.append(sp(6, c, STD, "[  ,   ,   ]", mode="interactive"))
+    out.append(sp(6, c + 1, INT, template=("%s  %s  %s", ["[HOUR_0_23_Z]", "[MINUTE_Z]", "[SECOND_Z]"]), mode="interactive"))
+    out.append(sp(6, c, STD, "[  ,   ]", mode="ambient"))
+    out.append(sp(6, c + 1, INT, template=("%s  %s", ["[HOUR_0_23_Z]", "[MINUTE_Z]"]), mode="ambient"))
+    return "\n".join(out)
 
 
-out = []
-# TimeZone: "Asia/Tokyo"
-out += key(0, 0, "TimeZone"); out.append(span(0, 10, STR, template=('"%s"', ["[TIMEZONE_ID]"])))
-out += key(1, 0, "LocalDateTime")
-out += key(2, 2, "Date")
-# Today: 2020-01-01
-out += key(3, 4, "Today"); out.append(span(3, 11, DATE, template=("%s-%s-%s", ["[YEAR]", "[MONTH_Z]", "[DAY_Z]"])))
-# DayOfWeek: "Monday"
-out += key(4, 4, "DayOfWeek"); out.append(span(4, 15, STR, template=('"%s"', ["[DAY_OF_WEEK_F]"])))
-out += key(5, 2, "Time")
-# now: [hh, mm, ss]  (ambient: [hh, mm])
-out += key(6, 4, "now")
-c = 9
-out.append(span(6, c, STD, "[  ,   ,   ]", mode="interactive"))
-out.append(span(6, c + 1, INT, template=("%s  %s  %s", ["[HOUR_0_23_Z]", "[MINUTE_Z]", "[SECOND_Z]"]), mode="interactive"))
-out.append(span(6, c, STD, "[  ,   ]", mode="ambient"))
-out.append(span(6, c + 1, INT, template=("%s  %s", ["[HOUR_0_23_Z]", "[MINUTE_Z]"]), mode="ambient"))
+# The text shadow can be switched off in the editor, so the text is emitted with and without it.
+SHADOW_DEFAULT = "TRUE"
+
+
+def shadow_options():
+    return "\n".join(f"""        <BooleanOption id="{oid}">
+          <Group name="text_{oid.lower()}" x="0" y="0" width="{MAX_COLS * CW}" height="450">
+{text_lines(oid == "TRUE")}
+          </Group>
+        </BooleanOption>""" for oid in ("TRUE", "FALSE"))
+
 
 # Darkness of the layer over the photo, chosen in the watch face editor: (option id, alpha).
 DIM = [("none", 0), ("weak", 115), ("strong", 179)]
@@ -144,8 +163,9 @@ user_configurations = f"""  <UserConfigurations>
 """ + "\n".join(f'      <ListOption id="{oid}" displayName="dim_{oid}"/>' for oid, _ in DIM) + f"""
     </ListConfiguration>
     <ListConfiguration id="blur" displayName="blur_label" screenReaderText="blur_label" defaultValue="{BLUR_DEFAULT}">
-""" + "\n".join(f'      <ListOption id="{oid}" displayName="blur_{oid}"/>' for oid, _ in BLUR) + """
+""" + "\n".join(f'      <ListOption id="{oid}" displayName="blur_{oid}"/>' for oid, _ in BLUR) + f"""
     </ListConfiguration>
+    <BooleanConfiguration id="shadow" displayName="shadow_label" screenReaderText="shadow_label" defaultValue="{SHADOW_DEFAULT}"/>
   </UserConfigurations>"""
 
 # The group scales about its left edge and vertical centre, so GROUP_X alone centres the block.
@@ -161,7 +181,9 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
       <Transform target="x" value="{esc(GROUP_X)}"/>
       <Transform target="scaleX" value="{esc(SCALE)}"/>
       <Transform target="scaleY" value="{esc(SCALE)}"/>
-''' + "\n".join(out) + '''
+      <BooleanConfiguration id="shadow">
+{shadow_options()}
+      </BooleanConfiguration>
     </Group>
   </Scene>
 </WatchFace>''')
