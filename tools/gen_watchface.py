@@ -10,6 +10,8 @@ MAX_COLS = 60                    # room for the longest zone id before it is cli
 FIT_COLS = 26                    # widest block that fits the round screen at full size
 Y0 = (450 - LINES * LH) // 2
 KEY, STD, STR, INT, DATE = "#ff66d9ef", "#ffffffff", "#ffa6e22e", "#ffae81ff", "#fffd971f"
+# Soft dark halo that keeps the text readable over a photo; invisible on black.
+SHADOW = '<Shadow color="#e6000000" offsetX="1" offsetY="1" radius="4">'
 
 # Columns of the longest line: the zone and day-of-week lines vary, the others are fixed.
 TZ_COLS = "(12 + textLength([TIMEZONE_ID]))"         # TimeZone: "<id>"
@@ -39,7 +41,7 @@ def span(line, col, color, text=None, template=None, mode=None):
         body = "<![CDATA[%s]]>" % text
     return f'''      <PartText x="{x}" y="{y}" width="{w}" height="{LH}"{alpha}>{variant}
         <Text align="START">
-          <Font family="firacode" size="{SIZE}" color="{color}">{body}</Font>
+          <Font family="firacode" size="{SIZE}" color="{color}">{SHADOW}{body}</Shadow></Font>
         </Text>
       </PartText>'''
 
