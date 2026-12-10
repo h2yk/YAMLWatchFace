@@ -10,11 +10,11 @@ android {
 
     defaultConfig {
         applicationId = "dev.h2yk.watchface"
-        // WFF version 1 requires Wear OS 4 (API 33).
-        minSdk = 33
+        // WFF version 4 (user-selected photos) requires Wear OS 6 (API 36).
+        minSdk = 36
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "2.1"
     }
 
     buildTypes {

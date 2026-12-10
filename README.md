@@ -6,7 +6,7 @@ Watch face just like YAML, made for personal usage.
 
 ## Requirements
 
-- Wear OS 4 or later (built with [Watch Face Format](https://developer.android.com/training/wearables/wff) version 1)
+- Wear OS 6 or later (built with [Watch Face Format](https://developer.android.com/training/wearables/wff) version 4)
 - Tested on the Wear OS 7.1 emulator; made for Pixel Watch 5
 
 The 2022 version was a `CanvasWatchFaceService` app in Kotlin.
@@ -21,6 +21,12 @@ adb install app/build/outputs/apk/release/app-release.apk
 
 Then long-press the current watch face on the watch and pick **YAML**.
 The release build is signed with the debug key, as this is for personal use.
+
+## Background photos
+
+Pick photos for the background in the phone's watch app (Pixel Watch app → Watch faces → YAML → Background).
+With several photos, tap the face to show the next one.
+In ambient mode the photo fades out to black.
 
 ## Editing the layout
 
