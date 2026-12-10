@@ -24,7 +24,8 @@ The release build is signed with the debug key, as this is for personal use.
 
 ## Background photos
 
-Pick photos for the background in the phone's watch app (Pixel Watch app → Watch faces → YAML → Background).
+Pick photos for the background in the Pixel Watch app on the phone: open YAML's edit screen and add up to 30 photos under "Manage photos".
+After a fresh install the photo setting can take a while to show up in the app.
 With several photos, tap the face to show the next one.
 "Background dimming" (None / Weak / Strong, default Weak) puts a translucent black layer over the photo so the text stays readable.
 "Background blur" (None / Weak / Strong, default None) softens the photo.
