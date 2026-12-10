@@ -2,12 +2,40 @@
 
 Watch face just like YAML, made for personal usage.
 
-![Preview](app/src/main/res/drawable-nodpi/preview_analog.png)
+![Preview](app/src/main/res/drawable-nodpi/preview.png)
 
-## WARNING
+## Requirements
 
-Yeah, I know, This is the **WORST** code I have ever seen because of verious reasons.  
-I think there are better solutions for this type of watch face, so please, don't take this as the example of developing them.
+- Wear OS 4 or later (built with [Watch Face Format](https://developer.android.com/training/wearables/wff) version 1)
+- Tested on the Wear OS 7.1 emulator; made for Pixel Watch 5
+
+The 2022 version was a `CanvasWatchFaceService` app in Kotlin.
+Wear OS no longer installs that kind of watch face, so it was rewritten in Watch Face Format: no code, just XML.
+
+## Build & install
+
+```sh
+./gradlew assembleRelease
+adb install app/build/outputs/apk/release/app-release.apk
+```
+
+Then long-press the current watch face on the watch and pick **YAML**.
+The release build is signed with the debug key, as this is for personal use.
+
+## Editing the layout
+
+`app/src/main/res/raw/watchface.xml` is generated. Edit `tools/gen_watchface.py` and run:
+
+```sh
+python3 tools/gen_watchface.py > app/src/main/res/raw/watchface.xml
+```
+
+Every coloured part of a line is its own text element, placed by column.
+This works because Fira Code is monospaced: at size 24.375, every glyph is exactly 15 units wide.
+
+In ambient mode the seconds are hidden:
+
+![Ambient](docs/ambient.png)
 
 ## What is YAML
 
